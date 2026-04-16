@@ -1,0 +1,24 @@
+[package]
+name = "pulsedesk"
+version = "1.0.0"
+description = "A stunning real-time PC health monitoring dashboard"
+authors = ["you"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = ["tray-icon", "shell-sidecar"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.30"
+nvml-wrapper = "0.10"
+tokio = { version = "1", features = ["full", "sync", "time"] }
+windows = { version = "0.57", features = [
+    "Win32_System_Performance",
+    "Win32_Foundation",
+] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
